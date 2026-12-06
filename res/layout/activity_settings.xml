@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true"
+    android:background="?attr/retroBg"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:background="?attr/retroTitleBarBg"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingLeft="4dp"
+        android:paddingRight="10dp">
+
+        <ImageButton
+            android:id="@+id/btn_back"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@color/transparent"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_back" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginLeft="4dp"
+            android:text="@string/settings_title"
+            android:textColor="?attr/retroText"
+            android:textSize="15sp" />
+    </LinearLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <TextView
+                android:id="@+id/settings_mode_note"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?attr/retroPanelBg"
+                android:padding="10dp"
+                android:textColor="?attr/retroText"
+                android:textSize="12sp" />
+
+            <CheckBox
+                android:button="?attr/retroCheckbox"
+                android:id="@+id/cb_dark_theme"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="?attr/retroPanelBg"
+                android:padding="8dp"
+                android:text="@string/dark_mode"
+                android:textColor="?attr/retroText"
+                android:textSize="13sp" />
+
+            <CheckBox
+                android:button="?attr/retroCheckbox"
+                android:id="@+id/cb_grid_mode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="?attr/retroPanelBg"
+                android:padding="8dp"
+                android:text="@string/grid_mode"
+                android:textColor="?attr/retroText"
+                android:textSize="13sp" />
+
+            <CheckBox
+                android:id="@+id/cb_pull_refresh"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="?attr/retroPanelBg"
+                android:button="?attr/retroCheckbox"
+                android:padding="8dp"
+                android:text="@string/pull_refresh"
+                android:textColor="?attr/retroText"
+                android:textSize="13sp" />
+
+            <TextView
+                android:id="@+id/btn_skins"
+                android:layout_width="match_parent"
+                android:layout_height="38dp"
+                android:layout_marginTop="12dp"
+                android:background="?attr/retroAccentButtonBg"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:text="主题皮肤"
+                android:textColor="?attr/retroOnAccent"
+                android:textSize="13sp" />
+
+            <CheckBox
+                android:id="@+id/cb_auto_update"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="?attr/retroPanelBg"
+                android:button="?attr/retroCheckbox"
+                android:padding="8dp"
+                android:text="@string/auto_update"
+                android:textColor="?attr/retroText"
+                android:textSize="13sp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/custom_theme_section"
+                android:textColor="?attr/retroText"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="?attr/retroPanelBg"
+                android:orientation="vertical"
+                android:padding="10dp">
+
+                <CheckBox
+                    android:id="@+id/cb_custom_theme"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:button="?attr/retroCheckbox"
+                    android:text="@string/custom_theme_enable"
+                    android:textColor="?attr/retroText"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/theme_path"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/custom_theme_hint"
+                    android:textColor="?attr/retroTextDim"
+                    android:textSize="10sp" />
+
+                <TextView
+                    android:id="@+id/btn_theme_reload"
+                    android:layout_width="match_parent"
+                    android:layout_height="34dp"
+                    android:layout_marginTop="8dp"
+                    android:background="?attr/retroButtonBg"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="@string/custom_theme_reload"
+                    android:textColor="?attr/retroText"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/play_section"
+                android:textColor="?attr/retroText"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="?attr/retroPanelBg"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/quality_label"
+                    android:textColor="?attr/retroText"
+                    android:textSize="13sp" />
+
+                <Spinner
+                    android:id="@+id/sp_quality"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="4dp"
+                    android:background="?attr/retroInputBg"
+                    android:paddingLeft="8dp"
+                    android:paddingRight="8dp" />
+
+                <TextView
+                    android:id="@+id/play_speed_label"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/play_speed"
+                    android:textColor="?attr/retroText"
+                    android:textSize="13sp" />
+
+                <Spinner
+                    android:id="@+id/sp_play_speed"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="4dp"
+                    android:background="?attr/retroInputBg"
+                    android:paddingLeft="8dp"
+                    android:paddingRight="8dp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/danmaku_section"
+                android:textColor="?attr/retroText"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="?attr/retroPanelBg"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <CheckBox
+                android:button="?attr/retroCheckbox"
+                    android:id="@+id/cb_danmaku"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/danmaku_default"
+                    android:textColor="?attr/retroText"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/danmaku_size"
+                    android:textColor="?attr/retroText"
+                    android:textSize="13sp" />
+
+                <Spinner
+                    android:id="@+id/sp_size"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="4dp"
+                    android:background="?attr/retroInputBg"
+                    android:paddingLeft="8dp"
+                    android:paddingRight="8dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/danmaku_speed"
+                    android:textColor="?attr/retroText"
+                    android:textSize="13sp" />
+
+                <Spinner
+                    android:id="@+id/sp_speed"
+                    android:layout_width="match_parent"
+                    android:layout_height="40dp"
+                    android:layout_marginTop="4dp"
+                    android:background="?attr/retroInputBg"
+                    android:paddingLeft="8dp"
+                    android:paddingRight="8dp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/danmaku_alpha"
+                    android:textColor="?attr/retroText"
+                    android:textSize="13sp" />
+
+                <SeekBar
+                    android:id="@+id/sb_alpha"
+                    android:layout_width="match_parent"
+                    android:layout_height="32dp"
+                    android:layout_marginTop="2dp"
+                    android:max="100"
+                    android:progressDrawable="@drawable/seek_progress"
+                    android:thumb="@drawable/seek_thumb" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/features_header"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/features_section"
+                android:textColor="?attr/retroText"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/features_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="?attr/retroPanelBg"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <CheckBox
+                android:button="?attr/retroCheckbox"
+                    android:id="@+id/cb_login_notice"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/show_login_notice"
+                    android:textColor="?attr/retroText"
+                    android:textSize="13sp" />
+
+                <CheckBox
+                android:button="?attr/retroCheckbox"
+                    android:id="@+id/cb_comments"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/enable_comments"
+                    android:textColor="?attr/retroText"
+                    android:textSize="13sp" />
+
+                <CheckBox
+                android:button="?attr/retroCheckbox"
+                    android:id="@+id/cb_regions"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/enable_regions"
+                    android:textColor="?attr/retroText"
+                    android:textSize="13sp" />
+
+                <CheckBox
+                android:button="?attr/retroCheckbox"
+                    android:id="@+id/cb_cloud_history"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/enable_cloud_history"
+                    android:textColor="?attr/retroText"
+                    android:textSize="13sp" />
+
+                <CheckBox
+                android:button="?attr/retroCheckbox"
+                    android:id="@+id/cb_gestures"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/enable_gestures"
+                    android:textColor="?attr/retroText"
+                    android:textSize="13sp" />
+
+                <CheckBox
+                android:button="?attr/retroCheckbox"
+                    android:id="@+id/cb_long_press"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/enable_long_press"
+                    android:textColor="?attr/retroText"
+                    android:textSize="13sp" />
+
+                <CheckBox
+                android:button="?attr/retroCheckbox"
+                    android:id="@+id/cb_low_performance"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/low_performance"
+                    android:textColor="?attr/retroText"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:text="@string/other_section"
+                android:textColor="?attr/retroText"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:background="?attr/retroPanelBg"
+                android:orientation="vertical"
+                android:padding="12dp">
+
+                <TextView
+                    android:id="@+id/btn_clear_history"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:background="?attr/retroButtonBg"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="@string/clear_history"
+                    android:textColor="?attr/retroText"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/btn_about"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="8dp"
+                    android:background="?attr/retroButtonBg"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="@string/about"
+                    android:textColor="?attr/retroText"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:gravity="center"
+                    android:text="@string/version"
+                    android:textColor="?attr/retroTextFaint"
+                    android:textSize="10sp" />
+            </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="24dp" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>
