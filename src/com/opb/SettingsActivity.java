@@ -87,6 +87,14 @@ public class SettingsActivity extends Activity {
                         ok ? R.string.custom_theme_loaded : R.string.custom_theme_missing);
             }
         });
+        android.widget.CheckBox tapPause = (android.widget.CheckBox) findViewById(R.id.cb_tap_pause);
+        tapPause.setChecked(Prefs.tapPause());
+        tapPause.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
+            @Override
+            public void onCheckedChanged(android.widget.CompoundButton buttonView, boolean isChecked) {
+                Prefs.setTapPause(isChecked);
+            }
+        });
         android.widget.CheckBox autoUpdate = (android.widget.CheckBox) findViewById(R.id.cb_auto_update);
         autoUpdate.setChecked(Prefs.autoUpdate());
         autoUpdate.setOnCheckedChangeListener(new android.widget.CompoundButton.OnCheckedChangeListener() {
@@ -266,6 +274,12 @@ public class SettingsActivity extends Activity {
                                 Ui.toast(SettingsActivity.this, R.string.history_cleared);
                             }
                         }).show();
+            }
+        });
+        findViewById(R.id.btn_changelog).setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                Ui.changelog(SettingsActivity.this);
             }
         });
         findViewById(R.id.btn_about).setOnClickListener(new View.OnClickListener() {

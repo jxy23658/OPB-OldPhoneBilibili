@@ -103,6 +103,18 @@
                 android:textSize="13sp" />
 
             <CheckBox
+                android:id="@+id/cb_tap_pause"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:background="?attr/retroPanelBg"
+                android:button="?attr/retroCheckbox"
+                android:padding="8dp"
+                android:text="@string/tap_pause"
+                android:textColor="?attr/retroText"
+                android:textSize="13sp" />
+
+            <CheckBox
                 android:id="@+id/cb_auto_update"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -414,6 +426,19 @@
                     android:focusable="true"
                     android:gravity="center"
                     android:text="@string/about"
+                    android:textColor="?attr/retroText"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/btn_changelog"
+                    android:layout_width="match_parent"
+                    android:layout_height="38dp"
+                    android:layout_marginTop="8dp"
+                    android:background="?attr/retroButtonBg"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:gravity="center"
+                    android:text="@string/changelog"
                     android:textColor="?attr/retroText"
                     android:textSize="13sp" />
 

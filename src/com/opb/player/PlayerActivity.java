@@ -256,7 +256,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         View.OnClickListener toggle = new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                toggleControls();
+                handleScreenTap();
             }
         };
         findViewById(R.id.player_root).setOnClickListener(toggle);
@@ -641,6 +641,15 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
         }
     }
 
+    private void handleScreenTap() {
+        if (Prefs.tapPause()) {
+            togglePlay();
+            showControls();
+        } else {
+            toggleControls();
+        }
+    }
+
     private void togglePlay() {
         if (player == null || !prepared) {
             return;
@@ -905,7 +914,7 @@ public class PlayerActivity extends Activity implements SurfaceHolder.Callback {
                 } else if (gestureMode == GESTURE_BRIGHTNESS || gestureMode == GESTURE_VOLUME) {
                     gestureHandler.postDelayed(hideGestureRunnable, 800L);
                 } else {
-                    toggleControls();
+                    handleScreenTap();
                 }
                 dragging = false;
                 gestureMode = GESTURE_NONE;

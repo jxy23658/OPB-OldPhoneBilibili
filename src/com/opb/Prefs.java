@@ -272,6 +272,38 @@ public final class Prefs {
         p().edit().putString("skin_id", skinId == null ? "" : skinId).commit();
     }
 
+    public static String getLastRunVersion() {
+        return p().getString("last_run_version", "");
+    }
+
+    public static void setLastRunVersion(String version) {
+        p().edit().putString("last_run_version", version == null ? "" : version).commit();
+    }
+
+    public static String getDaySkin() {
+        return p().getString("day_skin", "skeuo_light");
+    }
+
+    public static void setDaySkin(String skinId) {
+        p().edit().putString("day_skin", skinId == null ? "skeuo_light" : skinId).commit();
+    }
+
+    public static boolean getDayCustom() {
+        return p().getBoolean("day_custom", false);
+    }
+
+    public static void setDayCustom(boolean custom) {
+        p().edit().putBoolean("day_custom", custom).commit();
+    }
+
+    public static boolean tapPause() {
+        return p().getBoolean("tap_pause", true);
+    }
+
+    public static void setTapPause(boolean enabled) {
+        p().edit().putBoolean("tap_pause", enabled).commit();
+    }
+
     public static boolean isFlatSkin() {
         String id = getSkinId();
         return id.startsWith("flat_") || id.equals("bili_pink");

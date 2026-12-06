@@ -4,93 +4,56 @@ import android.app.Activity;
 import android.app.AlertDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
-import android.net.Uri;
 import android.content.pm.PackageInfo;
+import android.net.Uri;
 
 import com.opb.api.Http;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
 
-/** Checks GitHub Releases for a newer OPB version. */
+/** Checks GitHub Releases (or a repo-root APK) for a newer OPB version. */
 public final class UpdateChecker {
-    private static long lastAutoCheck;
-
     private UpdateChecker() {
     }
 
     public static void check(final Activity activity, final boolean manual) {
-        long now = System.currentTimeMillis();
-        if (!manual && now - lastAutoCheck < 30L * 60L * 1000L) {
+        if (!Prefs.autoUpdate() && !manual) {
             return;
         }
-        lastAutoCheck = now;
         final String repo = activity.getString(R.string.github_repo);
         new Thread(new Runnable() {
             @Override
             public void run() {
                 try {
                     String url = "https://api.github.com/repos/" + repo + "/releases/latest";
-                    Http.Result response = Http.get(url, "https://github.com/");
-                    final JSONObject root = new JSONObject(response.text());
+                    Http.Result response = Http.getExternal(url);
+                    JSONObject root = new JSONObject(response.text());
                     final String tag = root.optString("tag_name", "");
-                    String current = currentVersion(activity);
                     if (tag.length() == 0) {
                         checkContents(activity, repo, manual);
                         return;
                     }
-                    if (!newer(tag, current)) {
+                    int cmp = compare(tag, currentVersion(activity));
+                    if (cmp == 0) {
                         if (manual) {
-                            toast(activity, "已经是最新版本（" + current + "）");
+                            info(activity, "检查更新",
+                                    "目前版本已经最新（" + currentVersion(activity) + "）");
+                        }
+                        return;
+                    }
+                    if (cmp < 0) {
+                        if (manual) {
+                            info(activity, "检查更新", "鸭穿越了，仓库的版本号更低（"
+                                    + tag + "），当前是 " + currentVersion(activity)
+                                    + "。可能是第三方仓库，不做任何下载。");
                         }
                         return;
                     }
                     final String page = root.optString("html_url", "https://github.com/" + repo);
                     final String body = root.optString("body", "");
                     final String apk = findApk(root.optJSONArray("assets"));
-                    activity.runOnUiThread(new Runnable() {
-                        @Override
-                        public void run() {
-                            if (activity.isFinishing()) {
-                                return;
-                            }
-                            String message = "当前版本：" + currentVersion(activity)
-                                    + "\n最新版本：" + tag;
-                            if (body.length() > 0) {
-                                message += "\n\n" + (body.length() > 800
-                                        ? body.substring(0, 800) + "…" : body);
-                            }
-                            AlertDialog.Builder builder = new AlertDialog.Builder(activity)
-                                    .setTitle("发现新版本 " + tag)
-                                    .setMessage(message)
-                                    .setNegativeButton("稍后", null);
-                            if (apk.length() > 0) {
-                                builder.setPositiveButton("直接下载 APK",
-                                        new DialogInterface.OnClickListener() {
-                                            @Override
-                                            public void onClick(DialogInterface dialog, int which) {
-                                                open(activity, apk);
-                                            }
-                                        });
-                                builder.setNeutralButton("打开发布页",
-                                        new DialogInterface.OnClickListener() {
-                                            @Override
-                                            public void onClick(DialogInterface dialog, int which) {
-                                                open(activity, page);
-                                            }
-                                        });
-                            } else {
-                                builder.setPositiveButton("打开发布页",
-                                        new DialogInterface.OnClickListener() {
-                                            @Override
-                                            public void onClick(DialogInterface dialog, int which) {
-                                                open(activity, page);
-                                            }
-                                        });
-                            }
-                            builder.show();
-                        }
-                    });
+                    showUpdate(activity, tag, page, body, apk);
                 } catch (final Exception e) {
                     if (manual) {
                         toast(activity, "检查更新失败，请检查网络");
@@ -100,11 +63,58 @@ public final class UpdateChecker {
         }).start();
     }
 
+    private static void showUpdate(final Activity activity, final String tag,
+                                   final String page, final String body, final String apk) {
+        final String current = currentVersion(activity);
+        activity.runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (activity.isFinishing()) {
+                    return;
+                }
+                String message = "当前版本：" + current + "\n仓库版本：" + tag;
+                if (body.length() > 0) {
+                    message += "\n\n" + (body.length() > 800
+                            ? body.substring(0, 800) + "…" : body);
+                }
+                AlertDialog.Builder builder = new AlertDialog.Builder(activity)
+                        .setTitle("有更新的版本")
+                        .setMessage(message)
+                        .setNegativeButton("稍后", null);
+                if (apk.length() > 0) {
+                    builder.setPositiveButton("自动下载更新",
+                            new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface dialog, int which) {
+                                    UpdateDownloader.start(activity, apk, tag);
+                                }
+                            });
+                    builder.setNeutralButton("去仓库查看",
+                            new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface dialog, int which) {
+                                    open(activity, page);
+                                }
+                            });
+                } else {
+                    builder.setPositiveButton("去仓库查看",
+                            new DialogInterface.OnClickListener() {
+                                @Override
+                                public void onClick(DialogInterface dialog, int which) {
+                                    open(activity, page);
+                                }
+                            });
+                }
+                builder.show();
+            }
+        });
+    }
+
     /** Fallback: an APK uploaded directly to the repository root. */
     private static void checkContents(final Activity activity, final String repo,
                                       final boolean manual) throws Exception {
         String url = "https://api.github.com/repos/" + repo + "/contents/";
-        Http.Result response = Http.get(url, "https://github.com/");
+        Http.Result response = Http.getExternal(url);
         JSONArray root = new JSONArray(response.text());
         final String current = currentVersion(activity);
         String bestName = "";
@@ -115,20 +125,35 @@ public final class UpdateChecker {
                 continue;
             }
             String name = item.optString("name", "");
-            if (newer(name, current) && (bestName.length() == 0 || newer(name, bestName))) {
+            if (bestName.length() == 0 || compare(name, bestName) > 0) {
                 bestName = name;
                 bestUrl = item.optString("download_url", "");
             }
         }
         if (bestName.length() == 0 || bestUrl.length() == 0) {
             if (manual) {
-                toast(activity, "已经是最新版本（" + current + "）");
+                info(activity, "检查更新", "目前版本已经最新（" + current + "）");
             }
             return;
         }
+        int cmp = compare(bestName, current);
+        if (cmp == 0) {
+            if (manual) {
+                info(activity, "检查更新", "目前版本已经最新（" + current + "）");
+            }
+            return;
+        }
+        if (cmp < 0) {
+            if (manual) {
+                info(activity, "检查更新", "鸭穿越了，仓库的版本号更低（"
+                        + bestName + "），当前是 " + current
+                        + "。可能是第三方仓库，不做任何下载。");
+            }
+            return;
+        }
+        final String page = "https://github.com/" + repo;
         final String name = bestName;
         final String apk = bestUrl;
-        final String page = "https://github.com/" + repo;
         activity.runOnUiThread(new Runnable() {
             @Override
             public void run() {
@@ -136,18 +161,16 @@ public final class UpdateChecker {
                     return;
                 }
                 new AlertDialog.Builder(activity)
-                        .setTitle("发现新 APK")
-                        .setMessage("当前版本：" + currentVersion(activity)
-                                + "\n最新 APK：" + name
-                                + "\n\n来源：仓库根目录")
-                        .setPositiveButton("直接下载 APK",
+                        .setTitle("有更新的版本")
+                        .setMessage("当前版本：" + current + "\n仓库 APK：" + name)
+                        .setPositiveButton("自动下载更新",
                                 new DialogInterface.OnClickListener() {
                                     @Override
                                     public void onClick(DialogInterface dialog, int which) {
-                                        open(activity, apk);
+                                        UpdateDownloader.start(activity, apk, name);
                                     }
                                 })
-                        .setNeutralButton("打开发布页",
+                        .setNeutralButton("去仓库查看",
                                 new DialogInterface.OnClickListener() {
                                     @Override
                                     public void onClick(DialogInterface dialog, int which) {
@@ -164,17 +187,24 @@ public final class UpdateChecker {
         if (assets == null) {
             return "";
         }
+        String best = "";
         for (int i = 0; i < assets.length(); i++) {
             JSONObject a = assets.optJSONObject(i);
             if (a == null) {
                 continue;
             }
-            String name = a.optString("name", "").toLowerCase();
-            if (name.endsWith(".apk")) {
-                return a.optString("browser_download_url", "");
+            String name = a.optString("name", "");
+            if (!name.toLowerCase().endsWith(".apk")) {
+                continue;
+            }
+            if (best.length() == 0 || compare(name, best) > 0) {
+                best = a.optString("browser_download_url", "");
+            }
+            if (best.length() > 0) {
+                return best;
             }
         }
-        return "";
+        return best;
     }
 
     private static void open(Activity activity, String url) {
@@ -196,6 +226,21 @@ public final class UpdateChecker {
         });
     }
 
+    private static void info(final Activity activity, final String title, final String message) {
+        activity.runOnUiThread(new Runnable() {
+            @Override
+            public void run() {
+                if (!activity.isFinishing()) {
+                    new AlertDialog.Builder(activity)
+                            .setTitle(title)
+                            .setMessage(message)
+                            .setPositiveButton("知道了", null)
+                            .show();
+                }
+            }
+        });
+    }
+
     private static String currentVersion(Activity activity) {
         try {
             PackageInfo info = activity.getPackageManager()
@@ -206,18 +251,18 @@ public final class UpdateChecker {
         }
     }
 
-    private static boolean newer(String tag, String current) {
-        int[] a = numbers(tag);
-        int[] b = numbers(current);
+    private static int compare(String left, String right) {
+        int[] a = numbers(left);
+        int[] b = numbers(right);
         int n = Math.max(a.length, b.length);
         for (int i = 0; i < n; i++) {
             int x = i < a.length ? a[i] : 0;
             int y = i < b.length ? b[i] : 0;
             if (x != y) {
-                return x > y;
+                return x > y ? 1 : -1;
             }
         }
-        return false;
+        return 0;
     }
 
     private static int[] numbers(String version) {

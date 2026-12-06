@@ -13,6 +13,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.net.HttpURLConnection;
+import java.net.Socket;
 import java.net.URL;
 import java.net.URLEncoder;
 import java.security.KeyStore;
@@ -30,6 +31,8 @@ import java.util.zip.GZIPInputStream;
 import javax.net.ssl.HostnameVerifier;
 import javax.net.ssl.HttpsURLConnection;
 import javax.net.ssl.SSLContext;
+import javax.net.ssl.SSLSocket;
+import javax.net.ssl.SSLSocketFactory;
 import javax.net.ssl.SSLSession;
 import javax.net.ssl.TrustManagerFactory;
 
@@ -328,6 +331,107 @@ public final class Http {
                 }
             }
         };
+    }
+
+    /** Public host GET (GitHub) using the system trust store, not the Bili-only trust store. */
+    public static Result getExternal(String url) throws IOException {
+        HttpURLConnection conn = null;
+        InputStream in = null;
+        try {
+            conn = (HttpURLConnection) new URL(url).openConnection();
+            if (conn instanceof HttpsURLConnection) {
+                HttpsURLConnection https = (HttpsURLConnection) conn;
+                try {
+                    SSLContext context = SSLContext.getInstance("TLS");
+                    context.init(null, null, null);
+                    https.setSSLSocketFactory(new Tls12SocketFactory(
+                            context.getSocketFactory()));
+                    https.setHostnameVerifier(HttpsURLConnection.getDefaultHostnameVerifier());
+                } catch (Exception ignored) {
+                }
+            }
+            conn.setConnectTimeout(15000);
+            conn.setReadTimeout(25000);
+            conn.setInstanceFollowRedirects(true);
+            conn.setRequestMethod("GET");
+            conn.setRequestProperty("User-Agent", UA);
+            conn.setRequestProperty("Accept", "application/vnd.github+json, application/json, */*");
+            conn.setRequestProperty("Referer", "https://github.com/");
+            conn.setRequestProperty("Accept-Encoding", "gzip");
+            int code = conn.getResponseCode();
+            in = code >= 400 ? conn.getErrorStream() : conn.getInputStream();
+            Result r = new Result();
+            r.code = code;
+            r.headers = conn.getHeaderFields();
+            r.data = in == null ? new byte[0] : readAll(in);
+            if (code >= 400) {
+                throw new IOException("HTTP " + code);
+            }
+            return r;
+        } finally {
+            closeQuietly(in);
+            if (conn != null) {
+                conn.disconnect();
+            }
+        }
+    }
+
+    private static final class Tls12SocketFactory extends SSLSocketFactory {
+        private final SSLSocketFactory delegate;
+
+        Tls12SocketFactory(SSLSocketFactory delegate) {
+            this.delegate = delegate;
+        }
+
+        private Socket enable(Socket socket) {
+            if (socket instanceof SSLSocket) {
+                try {
+                    ((SSLSocket) socket).setEnabledProtocols(
+                            new String[]{"TLSv1.2", "TLSv1.1", "TLSv1"});
+                } catch (Exception ignored) {
+                }
+            }
+            return socket;
+        }
+
+        @Override
+        public String[] getDefaultCipherSuites() {
+            return delegate.getDefaultCipherSuites();
+        }
+
+        @Override
+        public String[] getSupportedCipherSuites() {
+            return delegate.getSupportedCipherSuites();
+        }
+
+        @Override
+        public Socket createSocket(Socket s, String host, int port, boolean autoClose)
+                throws IOException {
+            return enable(delegate.createSocket(s, host, port, autoClose));
+        }
+
+        @Override
+        public Socket createSocket(String host, int port) throws IOException {
+            return enable(delegate.createSocket(host, port));
+        }
+
+        @Override
+        public Socket createSocket(String host, int port, java.net.InetAddress localHost,
+                                   int localPort) throws IOException {
+            return enable(delegate.createSocket(host, port, localHost, localPort));
+        }
+
+        @Override
+        public Socket createSocket(java.net.InetAddress host, int port) throws IOException {
+            return enable(delegate.createSocket(host, port));
+        }
+
+        @Override
+        public Socket createSocket(java.net.InetAddress address, int port,
+                                   java.net.InetAddress localAddress, int localPort)
+                throws IOException {
+            return enable(delegate.createSocket(address, port, localAddress, localPort));
+        }
     }
 
     private static byte[] readAll(InputStream in) throws IOException {

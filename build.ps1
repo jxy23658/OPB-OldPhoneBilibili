@@ -44,8 +44,8 @@ $linkArgs = @(
     "--java", (Join-Path $build "gen"),
     "--min-sdk-version", "9",
     "--target-sdk-version", "23",
-    "--version-code", "12",
-    "--version-name", "1.4.5",
+    "--version-code", "13",
+    "--version-name", "1.4.6",
     "--auto-add-overlay"
 )
 Get-ChildItem (Join-Path $build "res") -Filter *.flat | ForEach-Object {

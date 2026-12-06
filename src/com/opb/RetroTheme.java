@@ -28,15 +28,26 @@ public final class RetroTheme {
 
     public static void toggle(Activity activity) {
         boolean dark = !Prefs.isDarkTheme();
-        String skin = Prefs.getSkinId();
-        if ("flat_light".equals(skin) || "flat_dark".equals(skin)) {
-            skin = dark ? "flat_dark" : "flat_light";
-        } else if ("bili_pink".equals(skin)) {
-            skin = "flat_dark";
+        if (dark) {
+            String current = Prefs.getSkinId();
+            if (current.length() > 0 && !"skeuo_dark".equals(current)
+                    && !"flat_dark".equals(current)) {
+                Prefs.setDaySkin(current);
+            }
+            Prefs.setDayCustom(Prefs.isCustomTheme());
+            Prefs.setCustomTheme(false);
+            Prefs.setSkinId("skeuo_dark");
         } else {
-            skin = dark ? "skeuo_dark" : "skeuo_light";
+            String day = Prefs.getDaySkin();
+            if (day.length() == 0 || "skeuo_dark".equals(day) || "flat_dark".equals(day)) {
+                day = "skeuo_light";
+            }
+            Prefs.setSkinId(day);
+            Prefs.setCustomTheme(Prefs.getDayCustom());
+            if (Prefs.getDayCustom()) {
+                CustomTheme.load(activity);
+            }
         }
-        Prefs.setSkinId(skin);
         Prefs.setDarkTheme(dark);
         recreate(activity);
     }

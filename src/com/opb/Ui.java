@@ -100,6 +100,14 @@ public final class Ui {
         }
     }
 
+    public static void changelog(final Activity activity) {
+        new AlertDialog.Builder(activity)
+                .setTitle("更新日志 · OPB 1.4.6")
+                .setMessage(R.string.changelog_1_4_6)
+                .setPositiveButton("知道了", null)
+                .show();
+    }
+
     public static void about(final Activity activity) {
         new AlertDialog.Builder(activity)
                 .setTitle(R.string.about)

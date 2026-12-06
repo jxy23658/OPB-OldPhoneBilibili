@@ -9,7 +9,6 @@ import android.content.pm.ActivityInfo;
 import android.net.ConnectivityManager;
 import android.net.NetworkInfo;
 import android.os.Bundle;
-import android.os.Handler;
 import android.text.ClipboardManager;
 import android.text.TextUtils;
 import android.util.Log;
@@ -92,16 +91,6 @@ public class MainActivity extends Activity {
     private float drawerDownX;
     private boolean appliedDark;
     private String appliedSkin = "";
-    private final Handler updateHandler = new Handler();
-    private final Runnable updateTick = new Runnable() {
-        @Override
-        public void run() {
-            if (Prefs.autoUpdate() && !isFinishing()) {
-                UpdateChecker.check(MainActivity.this, false);
-            }
-            updateHandler.postDelayed(this, 30L * 60L * 1000L);
-        }
-    };
     private View topBar;
     private View searchRow;
     private View bottomBar;
@@ -196,6 +185,28 @@ public class MainActivity extends Activity {
             }
         });
 
+        findViewById(R.id.app_logo).setOnClickListener(new View.OnClickListener() {
+            private int clicks;
+            private long lastClick;
+
+            @Override
+            public void onClick(View v) {
+                long now = System.currentTimeMillis();
+                if (now - lastClick > 1500L) {
+                    clicks = 0;
+                }
+                clicks++;
+                lastClick = now;
+                if (clicks >= 3) {
+                    clicks = 0;
+                    new AlertDialog.Builder(MainActivity.this)
+                            .setTitle("彩蛋")
+                            .setMessage("本发现啦呢~~")
+                            .setPositiveButton("知道了", null)
+                            .show();
+                }
+            }
+        });
         findViewById(R.id.btn_search).setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -474,15 +485,21 @@ public class MainActivity extends Activity {
         }
         if (Prefs.autoUpdate()) {
             UpdateChecker.check(this, false);
-            updateHandler.removeCallbacks(updateTick);
-            updateHandler.postDelayed(updateTick, 30L * 60L * 1000L);
         }
     }
 
-    @Override
-    protected void onDestroy() {
-        updateHandler.removeCallbacks(updateTick);
-        super.onDestroy();
+    private void showChangelogIfNeeded() {
+        try {
+            String version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+            if (version == null || version.length() == 0) {
+                return;
+            }
+            if (!version.equals(Prefs.getLastRunVersion())) {
+                Prefs.setLastRunVersion(version);
+                Ui.changelog(this);
+            }
+        } catch (Exception ignored) {
+        }
     }
 
     @Override
@@ -520,6 +537,7 @@ public class MainActivity extends Activity {
         } else {
             applyViewMode();
         }
+        showChangelogIfNeeded();
     }
 
     private void applyOrientation() {

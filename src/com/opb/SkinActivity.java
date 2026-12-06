@@ -132,10 +132,16 @@ public class SkinActivity extends Activity {
                 Ui.toast(this, "皮肤包解析失败");
                 return;
             }
+            Prefs.setDaySkin("custom");
+            Prefs.setDayCustom(true);
         } else {
             Prefs.setSkinId(item.skin.id);
             Prefs.setDarkTheme(item.skin.dark);
             Prefs.setCustomTheme(false);
+            if (!item.skin.dark) {
+                Prefs.setDaySkin(item.skin.id);
+                Prefs.setDayCustom(false);
+            }
         }
         Ui.toast(this, "皮肤已应用");
         Intent intent = new Intent(this, MainActivity.class);

@@ -1,7 +1,7 @@
 # OPB（Old Phone Bilibili）
 
 > 源码目录名为 **OBP**（按你的命名要求），应用显示名为 **OPB**。
-> 包名：`com.opb` · 版本：`1.4.5` · 最低 Android 2.3 · targetSdk 23
+> 包名：`com.opb` · 版本：`1.4.6` · 最低 Android 2.3 · targetSdk 23
 
 OPB 是一个面向 **Android 2.3–4.x** 的第三方哔哩哔哩客户端，目标不是复刻新版 B 站，而是让老手机、老平板和 Android 模拟器还能比较完整地浏览、播放和互动。
 

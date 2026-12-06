@@ -31,8 +31,11 @@
         android:paddingRight="6dp">
 
         <TextView
+            android:id="@+id/app_logo"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
+            android:clickable="true"
+            android:focusable="true"
             android:text="OPB"
             android:textColor="?attr/retroAccent"
             android:textSize="21sp"
