@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="retroBg" format="reference|color" />
+    <attr name="retroBg2" format="reference|color" />
+    <attr name="retroPanel" format="reference|color" />
+    <attr name="retroPanelPressed" format="reference|color" />
+    <attr name="retroInput" format="reference|color" />
+    <attr name="retroBorder" format="reference|color" />
+    <attr name="retroText" format="reference|color" />
+    <attr name="retroTextDim" format="reference|color" />
+    <attr name="retroTextFaint" format="reference|color" />
+    <attr name="retroAccent" format="reference|color" />
+    <attr name="retroAccentDark" format="reference|color" />
+    <attr name="retroOnAccent" format="reference|color" />
+    <attr name="retroShadow" format="reference|color" />
+    <attr name="retroPanelBg" format="reference" />
+    <attr name="retroPanelPressedBg" format="reference" />
+    <attr name="retroButtonBg" format="reference" />
+    <attr name="retroAccentButtonBg" format="reference" />
+    <attr name="retroInputBg" format="reference" />
+    <attr name="retroTitleBarBg" format="reference" />
+    <attr name="retroTagBg" format="reference" />
+    <attr name="retroRoundDarkBg" format="reference" />
+    <attr name="retroQrBg" format="reference" />
+    <attr name="retroDurationBg" format="reference" />
+    <attr name="retroThumbBg" format="reference" />
+    <attr name="retroAvatarBg" format="reference" />
+    <attr name="retroPageBg" format="reference" />
+    <attr name="retroPageSelectedBg" format="reference" />
+    <attr name="retroCardSelector" format="reference" />
+    <attr name="retroTabBg" format="reference" />
+    <attr name="retroTabSelectedBg" format="reference" />
+    <attr name="retroStatusBg" format="reference" />
+    <attr name="retroStatusText" format="reference|color" />
+    <attr name="retroCheckbox" format="reference" />
+</resources>

@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="AppTheme" parent="@style/Theme.Retro.Light" />
+
+    <style name="Theme.Retro.Light" parent="@android:style/Theme.Light.NoTitleBar">
+        <item name="android:windowBackground">@color/lt_bg</item>
+        <item name="android:colorBackground">@color/lt_bg</item>
+        <item name="android:textColor">@color/lt_text</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="retroBg">@color/lt_bg</item>
+        <item name="retroBg2">@color/lt_bg2</item>
+        <item name="retroPanel">@color/lt_panel</item>
+        <item name="retroPanelPressed">@color/lt_panel_pressed</item>
+        <item name="retroInput">@color/lt_input</item>
+        <item name="retroBorder">@color/lt_border</item>
+        <item name="retroText">@color/lt_text</item>
+        <item name="retroTextDim">@color/lt_dim</item>
+        <item name="retroTextFaint">@color/lt_faint</item>
+        <item name="retroAccent">@color/lt_accent</item>
+        <item name="retroAccentDark">@color/lt_accent_dark</item>
+        <item name="retroOnAccent">@color/lt_on_accent</item>
+        <item name="retroShadow">@color/lt_shadow</item>
+        <item name="retroPanelBg">@drawable/retro_panel_light</item>
+        <item name="retroPanelPressedBg">@drawable/retro_panel_pressed_light</item>
+        <item name="retroButtonBg">@drawable/retro_button_light</item>
+        <item name="retroAccentButtonBg">@drawable/retro_accent_button_light</item>
+        <item name="retroInputBg">@drawable/retro_input_light</item>
+        <item name="retroTitleBarBg">@drawable/retro_titlebar_light</item>
+        <item name="retroTagBg">@drawable/retro_tag_light</item>
+        <item name="retroRoundDarkBg">@drawable/bg_round_dark</item>
+        <item name="retroQrBg">@drawable/bg_qr</item>
+        <item name="retroDurationBg">@drawable/bg_duration</item>
+        <item name="retroThumbBg">@drawable/bg_thumb</item>
+        <item name="retroAvatarBg">@drawable/retro_avatar_light</item>
+        <item name="retroPageBg">@drawable/retro_page_light</item>
+        <item name="retroPageSelectedBg">@drawable/retro_page_selected_light</item>
+        <item name="retroCardSelector">@drawable/retro_card_selector_light</item>
+        <item name="retroTabBg">@drawable/retro_tab_light</item>
+        <item name="retroTabSelectedBg">@drawable/retro_tab_selected_light</item>
+        <item name="retroStatusBg">@drawable/retro_statusbar_light</item>
+        <item name="retroStatusText">@color/lt_on_accent</item>
+        <item name="retroCheckbox">@drawable/retro_checkbox_light</item>
+    </style>
+
+    <style name="Theme.Retro.Dark" parent="@android:style/Theme.Black.NoTitleBar">
+        <item name="android:windowBackground">@color/dk_bg</item>
+        <item name="android:colorBackground">@color/dk_bg</item>
+        <item name="android:textColor">@color/dk_text</item>
+        <item name="android:windowNoTitle">true</item>
+        <item name="retroBg">@color/dk_bg</item>
+        <item name="retroBg2">@color/dk_bg2</item>
+        <item name="retroPanel">@color/dk_panel</item>
+        <item name="retroPanelPressed">@color/dk_panel_pressed</item>
+        <item name="retroInput">@color/dk_input</item>
+        <item name="retroBorder">@color/dk_border</item>
+        <item name="retroText">@color/dk_text</item>
+        <item name="retroTextDim">@color/dk_dim</item>
+        <item name="retroTextFaint">@color/dk_faint</item>
+        <item name="retroAccent">@color/dk_accent</item>
+        <item name="retroAccentDark">@color/dk_accent_dark</item>
+        <item name="retroOnAccent">@color/dk_on_accent</item>
+        <item name="retroShadow">@color/dk_shadow</item>
+        <item name="retroPanelBg">@drawable/retro_panel_dark</item>
+        <item name="retroPanelPressedBg">@drawable/retro_panel_pressed_dark</item>
+        <item name="retroButtonBg">@drawable/retro_button_dark</item>
+        <item name="retroAccentButtonBg">@drawable/retro_accent_button_dark</item>
+        <item name="retroInputBg">@drawable/retro_input_dark</item>
+        <item name="retroTitleBarBg">@drawable/retro_titlebar_dark</item>
+        <item name="retroTagBg">@drawable/retro_tag_dark</item>
+        <item name="retroRoundDarkBg">@drawable/bg_round_dark</item>
+        <item name="retroQrBg">@drawable/bg_qr</item>
+        <item name="retroDurationBg">@drawable/bg_duration</item>
+        <item name="retroThumbBg">@drawable/bg_thumb</item>
+        <item name="retroAvatarBg">@drawable/retro_avatar_dark</item>
+        <item name="retroPageBg">@drawable/retro_page_dark</item>
+        <item name="retroPageSelectedBg">@drawable/retro_page_selected_dark</item>
+        <item name="retroCardSelector">@drawable/retro_card_selector_dark</item>
+        <item name="retroTabBg">@drawable/retro_tab_dark</item>
+        <item name="retroTabSelectedBg">@drawable/retro_tab_selected_dark</item>
+        <item name="retroStatusBg">@drawable/retro_statusbar_dark</item>
+        <item name="retroStatusText">@color/dk_text</item>
+        <item name="retroCheckbox">@drawable/retro_checkbox_dark</item>
+    </style>
+
+    <style name="PlayerTheme" parent="@android:style/Theme.Black.NoTitleBar.Fullscreen">
+        <item name="android:windowBackground">@color/black</item>
+        <item name="android:colorBackground">@color/black</item>
+    </style>
+    <style name="Theme.Retro.FlatLight" parent="@style/Theme.Retro.Light">
+        <item name="android:windowBackground">@color/flat_light_bg</item>
+        <item name="android:colorBackground">@color/flat_light_bg</item>
+        <item name="retroBg">@color/flat_light_bg</item>
+        <item name="retroBg2">@color/flat_light_bg2</item>
+        <item name="retroPanel">@color/flat_light_panel</item>
+        <item name="retroPanelPressed">@color/flat_light_pressed</item>
+        <item name="retroInput">@color/flat_light_input</item>
+        <item name="retroBorder">@color/flat_light_border</item>
+        <item name="retroText">@color/flat_light_text</item>
+        <item name="retroTextDim">@color/flat_light_dim</item>
+        <item name="retroTextFaint">@color/flat_light_faint</item>
+        <item name="retroAccent">@color/flat_blue</item>
+        <item name="retroAccentDark">@color/flat_blue_dark</item>
+        <item name="retroOnAccent">@color/white</item>
+        <item name="retroShadow">@color/transparent</item>
+        <item name="retroPanelBg">@color/flat_light_panel</item>
+        <item name="retroPanelPressedBg">@color/flat_light_pressed</item>
+        <item name="retroButtonBg">@color/flat_light_panel</item>
+        <item name="retroAccentButtonBg">@color/flat_blue</item>
+        <item name="retroInputBg">@color/flat_light_input</item>
+        <item name="retroTitleBarBg">@color/flat_light_panel</item>
+        <item name="retroTagBg">@color/flat_light_tag</item>
+        <item name="retroAvatarBg">@color/flat_light_panel</item>
+        <item name="retroPageBg">@color/flat_light_page</item>
+        <item name="retroPageSelectedBg">@color/flat_blue</item>
+        <item name="retroCardSelector">@drawable/flat_card_selector_blue</item>
+        <item name="retroTabBg">@color/flat_light_tab</item>
+        <item name="retroTabSelectedBg">@color/flat_blue</item>
+        <item name="retroStatusBg">@color/flat_light_status</item>
+        <item name="retroStatusText">@color/white</item>
+    </style>
+
+    <style name="Theme.Retro.FlatDark" parent="@style/Theme.Retro.Dark">
+        <item name="android:windowBackground">@color/flat_dark_bg</item>
+        <item name="android:colorBackground">@color/flat_dark_bg</item>
+        <item name="retroBg">@color/flat_dark_bg</item>
+        <item name="retroBg2">@color/flat_dark_bg2</item>
+        <item name="retroPanel">@color/flat_dark_panel</item>
+        <item name="retroPanelPressed">@color/flat_dark_pressed</item>
+        <item name="retroInput">@color/flat_dark_input</item>
+        <item name="retroBorder">@color/flat_dark_border</item>
+        <item name="retroText">@color/flat_dark_text</item>
+        <item name="retroTextDim">@color/flat_dark_dim</item>
+        <item name="retroTextFaint">@color/flat_dark_faint</item>
+        <item name="retroAccent">@color/flat_blue_light</item>
+        <item name="retroAccentDark">@color/flat_blue_light_dark</item>
+        <item name="retroOnAccent">@color/black</item>
+        <item name="retroShadow">@color/transparent</item>
+        <item name="retroPanelBg">@color/flat_dark_panel</item>
+        <item name="retroPanelPressedBg">@color/flat_dark_pressed</item>
+        <item name="retroButtonBg">@color/flat_dark_panel</item>
+        <item name="retroAccentButtonBg">@color/flat_blue_light</item>
+        <item name="retroInputBg">@color/flat_dark_input</item>
+        <item name="retroTitleBarBg">@color/flat_dark_panel</item>
+        <item name="retroTagBg">@color/flat_dark_tag</item>
+        <item name="retroAvatarBg">@color/flat_dark_panel</item>
+        <item name="retroPageBg">@color/flat_dark_page</item>
+        <item name="retroPageSelectedBg">@color/flat_blue_light</item>
+        <item name="retroCardSelector">@drawable/flat_card_selector_dark</item>
+        <item name="retroTabBg">@color/flat_dark_tab</item>
+        <item name="retroTabSelectedBg">@color/flat_blue_light</item>
+        <item name="retroStatusBg">@color/flat_dark_status</item>
+        <item name="retroStatusText">@color/flat_dark_text</item>
+    </style>
+
+    <style name="Theme.Retro.Pink" parent="@style/Theme.Retro.FlatLight">
+        <item name="android:windowBackground">@color/pink_bg</item>
+        <item name="android:colorBackground">@color/pink_bg</item>
+        <item name="retroBg">@color/pink_bg</item>
+        <item name="retroBg2">@color/pink_bg2</item>
+        <item name="retroPanel">@color/pink_panel</item>
+        <item name="retroPanelPressed">@color/pink_pressed</item>
+        <item name="retroInput">@color/pink_input</item>
+        <item name="retroBorder">@color/pink_border</item>
+        <item name="retroText">@color/pink_text</item>
+        <item name="retroTextDim">@color/pink_dim</item>
+        <item name="retroTextFaint">@color/pink_faint</item>
+        <item name="retroAccent">@color/pink_accent</item>
+        <item name="retroAccentDark">@color/pink_accent_dark</item>
+        <item name="retroOnAccent">@color/pink_on_accent</item>
+        <item name="retroPanelBg">@color/pink_panel</item>
+        <item name="retroPanelPressedBg">@color/pink_pressed</item>
+        <item name="retroButtonBg">@color/pink_panel</item>
+        <item name="retroAccentButtonBg">@color/pink_accent</item>
+        <item name="retroInputBg">@color/pink_input</item>
+        <item name="retroTitleBarBg">@color/pink_panel</item>
+        <item name="retroTagBg">@color/pink_tag</item>
+        <item name="retroAvatarBg">@color/pink_panel</item>
+        <item name="retroPageBg">@color/pink_page</item>
+        <item name="retroPageSelectedBg">@color/pink_accent</item>
+        <item name="retroCardSelector">@drawable/flat_card_selector_light</item>
+        <item name="retroTabBg">@color/pink_tab</item>
+        <item name="retroTabSelectedBg">@color/pink_accent</item>
+        <item name="retroStatusBg">@color/pink_accent</item>
+        <item name="retroStatusText">@color/pink_on_accent</item>
+    </style>
+</resources>

@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0E0F13</color>
+    <color name="bg2">#15161C</color>
+    <color name="card">#1B1D24</color>
+    <color name="card_pressed">#262933</color>
+    <color name="input">#1F2129</color>
+    <color name="stroke">#323543</color>
+    <color name="divider">#2A2D38</color>
+    <color name="text">#F2F3F5</color>
+    <color name="text_dim">#CDD1D8</color>
+    <color name="text_faint">#B4B9C4</color>
+    <color name="pink">#FB7299</color>
+    <color name="pink_dark">#D9587C</color>
+    <color name="blue">#4FC3F7</color>
+    <color name="black">#000000</color>
+    <color name="white">#FFFFFF</color>
+    <color name="transparent">#00000000</color>
+    <color name="shadow">#99000000</color>
+
+    <!-- Retro light theme: Win2000-ish gray, pure black text. -->
+    <color name="lt_bg">#D4D0C8</color>
+    <color name="lt_bg2">#C8C4BC</color>
+    <color name="lt_panel">#FFFFFF</color>
+    <color name="lt_panel_pressed">#D8D4CC</color>
+    <color name="lt_input">#FFFFFF</color>
+    <color name="lt_border">#000000</color>
+    <color name="lt_text">#000000</color>
+    <color name="lt_dim">#333333</color>
+    <color name="lt_faint">#555555</color>
+    <color name="lt_accent">#000000</color>
+    <color name="lt_accent_dark">#333333</color>
+    <color name="lt_on_accent">#FFFFFF</color>
+    <color name="lt_shadow">#808080</color>
+
+    <!-- Retro dark theme: pure black with white text. -->
+    <color name="dk_bg">#000000</color>
+    <color name="dk_bg2">#0A0A0A</color>
+    <color name="dk_panel">#181818</color>
+    <color name="dk_panel_pressed">#2A2A2A</color>
+    <color name="dk_input">#111111</color>
+    <color name="dk_border">#FFFFFF</color>
+    <color name="dk_text">#FFFFFF</color>
+    <color name="dk_dim">#D0D0D0</color>
+    <color name="dk_faint">#B0B0B0</color>
+    <color name="dk_accent">#FFFFFF</color>
+    <color name="dk_accent_dark">#CCCCCC</color>
+    <color name="dk_on_accent">#000000</color>
+    <color name="dk_shadow">#000000</color>
+    <!-- Flat 2.0 and Bilibili pink skins. -->
+    <color name="flat_light_bg">#F5F5F5</color>
+    <color name="flat_light_bg2">#EEEEEE</color>
+    <color name="flat_light_panel">#FFFFFF</color>
+    <color name="flat_light_pressed">#F0F0F0</color>
+    <color name="flat_light_input">#FFFFFF</color>
+    <color name="flat_light_border">#DDDDDD</color>
+    <color name="flat_light_text">#111111</color>
+    <color name="flat_light_dim">#444444</color>
+    <color name="flat_light_faint">#777777</color>
+    <color name="flat_light_tag">#EEF4FB</color>
+    <color name="flat_light_page">#ECECEC</color>
+    <color name="flat_light_tab">#FAFAFA</color>
+    <color name="flat_light_status">#263238</color>
+    <color name="flat_blue">#2196F3</color>
+    <color name="flat_blue_dark">#1976D2</color>
+
+    <color name="flat_dark_bg">#121212</color>
+    <color name="flat_dark_bg2">#181818</color>
+    <color name="flat_dark_panel">#1F1F1F</color>
+    <color name="flat_dark_pressed">#2A2A2A</color>
+    <color name="flat_dark_input">#1A1A1A</color>
+    <color name="flat_dark_border">#333333</color>
+    <color name="flat_dark_text">#F5F5F5</color>
+    <color name="flat_dark_dim">#C8C8C8</color>
+    <color name="flat_dark_faint">#9E9E9E</color>
+    <color name="flat_dark_tag">#263238</color>
+    <color name="flat_dark_page">#242424</color>
+    <color name="flat_dark_tab">#1B1B1B</color>
+    <color name="flat_dark_status">#1B1B1B</color>
+    <color name="flat_blue_light">#64B5F6</color>
+    <color name="flat_blue_light_dark">#42A5F5</color>
+
+    <color name="pink_bg">#FFF7FA</color>
+    <color name="pink_bg2">#FFF0F5</color>
+    <color name="pink_panel">#FFFFFF</color>
+    <color name="pink_pressed">#FFE8EF</color>
+    <color name="pink_input">#FFFFFF</color>
+    <color name="pink_border">#F3C6D4</color>
+    <color name="pink_text">#1A1A1A</color>
+    <color name="pink_dim">#555555</color>
+    <color name="pink_faint">#888888</color>
+    <color name="pink_tag">#FFE8EF</color>
+    <color name="pink_page">#FFE8EF</color>
+    <color name="pink_tab">#FFF0F5</color>
+    <color name="pink_accent">#FB7299</color>
+    <color name="pink_accent_dark">#D9587C</color>
+    <color name="pink_on_accent">#FFFFFF</color>
+</resources>
