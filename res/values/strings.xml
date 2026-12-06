@@ -47,7 +47,7 @@
     <string name="other_section">其他</string>
     <string name="clear_history">清空观看历史</string>
     <string name="about">关于 OPB</string>
-    <string name="version">OPB 1.4.5 · 拟物复古</string>
+    <string name="version">OPB 1.4.6 · 拟物复古</string>
     <string name="about_text">OPB（Old Phone Bilibili）是一个面向 Android 2.3–4.x 的第三方哔哩哔哩客户端，为老设备保留 360P 播放、弹幕、登录、点赞投币和基础浏览；Android 4.0+ 还提供评论、分区、用户主页、收藏夹、三连和推荐等功能。\n\n开发者：jxy23658（DeepSeek）\nQQ：356326085\n邮箱：356326085@qq.com\n\n本项目与哔哩哔哩官方无关，仅供学习、怀旧和个人使用。请尊重视频作者与平台版权。</string>
     <string name="history_cleared">历史记录已清空</string>
     <string name="no_history">还没有观看记录</string>
@@ -166,7 +166,10 @@
     <string name="custom_theme_hint">把 .opbs 放到应用专属目录 themes/current.opbs，或 /sdcard/OPB/themes/current/current.opbs</string>
     <string name="custom_theme_loaded">主题已加载</string>
     <string name="custom_theme_missing">没有找到主题包</string>
-    <string name="github_repo">jxy23658/OPB</string>
+    <string name="github_repo">jxy23658/OPB-OldPhoneBilibili</string>
     <string name="auto_update">自动检查更新</string>
     <string name="check_update">检查更新</string>
+    <string name="tap_pause">点击屏幕暂停/继续</string>
+    <string name="changelog">更新日志</string>
+    <string name="changelog_1_4_6">OPB 1.4.6\n\n· 修复竖屏双列卡片错位，双列等高，标题省略\n· 评论、回复正常加载，回复内联展开\n· 清晰度选择即时提示，720P 失败自动回退 360P\n· 横竖屏应用到详情、设置、登录、用户主页和播放器\n· 全屏皮肤中心：拟物、扁平、B站粉白\n· 本地 .opbs 皮肤\n· GitHub 更新检测：每次启动检查，支持自动下载更新\n· 底部菜单栏高度与推荐标签一致\n· 支持点击屏幕暂停/继续（设置可开关）\n· 设置 → 关于 下新增更新日志</string>
 </resources>
